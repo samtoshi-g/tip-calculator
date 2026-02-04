@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tip Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calculator" aria-labelledby="app-title">
+        <h1 id="app-title">Tip Calculator</h1>
+        <p class="subtitle">Split a bill quickly and fairly.</p>
+
+        <form id="tip-form" novalidate>
+          <section class="block" aria-labelledby="bill-label">
+            <h2 id="bill-label">1. Bill Amount</h2>
+            <label for="bill-amount" class="sr-only">Bill amount in dollars</label>
+            <div class="input-wrap">
+              <span aria-hidden="true">$</span>
+              <input
+                id="bill-amount"
+                name="bill-amount"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="tip-label">
+            <h2 id="tip-label">2. Tip Percentage</h2>
+            <div class="tip-grid" role="group" aria-label="Tip percentage options">
+              <button type="button" class="tip-btn is-active" data-tip="15" aria-pressed="true">15%</button>
+              <button type="button" class="tip-btn" data-tip="18" aria-pressed="false">18%</button>
+              <button type="button" class="tip-btn" data-tip="20" aria-pressed="false">20%</button>
+              <button type="button" class="tip-btn" data-tip="25" aria-pressed="false">25%</button>
+              <button type="button" class="tip-btn tip-custom" data-tip="custom" aria-pressed="false">
+                Custom
+              </button>
+            </div>
+            <label for="custom-tip" class="custom-label">Custom tip %</label>
+            <input
+              id="custom-tip"
+              name="custom-tip"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="100"
+              step="0.1"
+              placeholder="Enter custom %"
+              disabled
+            />
+          </section>
+
+          <section class="block" aria-labelledby="people-label">
+            <h2 id="people-label">3. Number of People</h2>
+            <label for="people-count" class="sr-only">Number of people splitting the bill</label>
+            <input id="people-count" name="people-count" type="number" min="1" max="20" value="1" />
+          </section>
+
+          <section class="results" aria-live="polite" aria-labelledby="results-label">
+            <h2 id="results-label">Results</h2>
+            <dl>
+              <div class="result-row">
+                <dt>Tip Amount</dt>
+                <dd id="tip-amount">$0.00</dd>
+              </div>
+              <div class="result-row">
+                <dt>Total with Tip</dt>
+                <dd id="total-amount">$0.00</dd>
+              </div>
+              <div class="result-row highlight">
+                <dt>Per Person</dt>
+                <dd id="per-person">$0.00</dd>
+              </div>
+            </dl>
+          </section>
+
+          <button id="reset-btn" class="reset-btn" type="button">Clear</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
